@@ -11,6 +11,7 @@ License:	GPLv2+
 URL:		https://libspiro.sourceforge.net/
 Source0:	https://github.com/fontforge/libspiro/releases/download/%{version}/libspiro-dist-%{version}.tar.gz
 
+BuildRequires:	gnu-config
 BuildRequires:	make
 # The dist tarball ships a working configure. Regenerating it pulls in
 # slibtool m4 that emits a broken shell script.
