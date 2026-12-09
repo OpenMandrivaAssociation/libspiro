@@ -11,11 +11,10 @@ License:	GPLv2+
 URL:		https://libspiro.sourceforge.net/
 Source0:	https://github.com/fontforge/libspiro/releases/download/%{version}/libspiro-dist-%{version}.tar.gz
 
-BuildRequires:	autoconf
-BuildRequires:	automake
-BuildRequires:	libtool-base
-BuildRequires:	slibtool
 BuildRequires:	make
+# The dist tarball ships a working configure. Regenerating it pulls in
+# slibtool m4 that emits a broken shell script.
+%global _disable_rebuild_configure 1
 %description
 This library will take an array of spiro control points and 
 convert them into a series of bézier splines which can then 
@@ -42,7 +41,6 @@ that use %{name}.
 
 %prep
 %autosetup -n libspiro-%{version}
-autoreconf -fi
 
 %build
 %configure
